@@ -3,7 +3,7 @@
 # Set REPO_URL to the GitHub repo before you launch. The repo must be public.
 set -euo pipefail
 
-REPO_URL="https://github.com/OWNER/order-race.git"
+REPO_URL="https://github.com/cs390f26/order-race.git"
 APP_DIR=/home/ec2-user/order-race
 
 dnf install -y git mariadb105-server python3.12 python3.12-pip
