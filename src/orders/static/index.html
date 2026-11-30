@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Cache-Control" content="no-store" />
+    <title>Orders</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <div class="brand">Orders</div>
+      </header>
+
+      <section class="panel">
+        <p class="label">Available</p>
+        <p class="count" id="available">—</p>
+
+        <form id="order-form">
+          <label>
+            Name
+            <input id="name" name="name" autocomplete="name" required />
+          </label>
+          <label>
+            Quantity
+            <input id="qty" name="qty" type="number" min="1" step="1" value="1" required />
+          </label>
+          <button id="order-button" type="submit">Order</button>
+        </form>
+
+        <p class="message" id="message" hidden></p>
+      </section>
+
+      <section class="panel">
+        <h2>Orders</h2>
+        <ul id="orders"></ul>
+      </section>
+    </div>
+    <script src="/static/order.js"></script>
+  </body>
+</html>

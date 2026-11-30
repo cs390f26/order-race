@@ -1,0 +1,18 @@
+[Unit]
+Description=Order race API (gunicorn)
+After=network-online.target mariadb.service
+Wants=network-online.target mariadb.service
+
+[Service]
+Type=simple
+User=ec2-user
+Group=ec2-user
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+WorkingDirectory=/home/ec2-user/order-race
+EnvironmentFile=/home/ec2-user/order-race/.env
+ExecStart=/home/ec2-user/order-race/.venv/bin/gunicorn --workers 8 --bind 0.0.0.0:80 'orders.app:launch()'
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
