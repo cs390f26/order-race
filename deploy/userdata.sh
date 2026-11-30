@@ -27,6 +27,7 @@ FLUSH PRIVILEGES;
 SQL
 
 sudo -u ec2-user git clone "$REPO_URL" "$APP_DIR"
+sudo -u ec2-user touch "$APP_DIR/orders.log"
 
 printf 'MYSQL_PASSWORD=%s\n' "$PASSWORD" > "$APP_DIR/.env"
 chown ec2-user:ec2-user "$APP_DIR/.env"
